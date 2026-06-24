@@ -2,6 +2,11 @@ from operations import *
 
 history = []
 
+def save_to_file(text):
+    with open("history.txt", "a") as f:
+        f.write(text + "\n")
+
+
 while True:
     print("\n=== Calculator Menu ===")
     print("1. Add")
@@ -19,11 +24,11 @@ while True:
 
     if choice == "5":
         print("\n--- History ---")
-        if len(history) == 0:
-            print("No operations yet")
-        else:
-            for item in history:
-                print(item)
+        try:
+            with open("history.txt", "r") as f:
+                print(f.read())
+        except:
+            print("No history yet")
         continue
 
     num1 = float(input("Enter first number: "))
@@ -32,17 +37,26 @@ while True:
     if choice == "1":
         result = add(num1, num2)
         print("Result =", result)
-        history.append(f"{num1} + {num2} = {result}")
+
+        record = f"{num1} + {num2} = {result}"
+        history.append(record)
+        save_to_file(record)
 
     elif choice == "2":
         result = subtract(num1, num2)
         print("Result =", result)
-        history.append(f"{num1} - {num2} = {result}")
+
+        record = f"{num1} - {num2} = {result}"
+        history.append(record)
+        save_to_file(record)
 
     elif choice == "3":
         result = multiply(num1, num2)
         print("Result =", result)
-        history.append(f"{num1} * {num2} = {result}")
+
+        record = f"{num1} * {num2} = {result}"
+        history.append(record)
+        save_to_file(record)
 
     elif choice == "4":
         if num2 == 0:
@@ -50,7 +64,10 @@ while True:
         else:
             result = divide(num1, num2)
             print("Result =", result)
-            history.append(f"{num1} / {num2} = {result}")
+
+            record = f"{num1} / {num2} = {result}"
+            history.append(record)
+            save_to_file(record)
 
     else:
         print("Invalid choice")
